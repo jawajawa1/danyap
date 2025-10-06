@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tombol Kembang Api</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ce4343, #36018a);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    button {
+      padding: 20px 50px;
+      font-size: 24px;
+      font-weight: bold;
+      background-color: #ff6b6b;
+      border: none;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, background-color 0.3s ease;
+      animation: pulse 2s infinite;
+      z-index: 10;
+    }
+
+    button:hover {
+      background-color: #ff4757;
+      transform: scale(1.05);
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.6);
+      }
+      70% {
+        box-shadow: 0 0 0 20px rgba(255, 107, 107, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+      }
+    }
+
+    #text-output {
+      margin-top: 40px;
+      font-size: 28px;
+      min-height: 50px;
+      white-space: pre-wrap;
+      max-width: 90%;
+      line-height: 1.5;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    #text-output.show {
+      opacity: 1;
+    }
+
+    /* Firework container */
+    .firework {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background-color: #fff;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: translate(0, 0);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="startSequence()">TEKAN AKU</button>
+
+  <div id="text-output"></div>
+
+  <script>
+    const message = "🎉 Halo! Kawan jangan lupa untuk setiap selasa membayar khas 🎇";
+    const textOutput = document.getElementById("text-output");
+
+    function startSequence() {
+      textOutput.classList.add("show");
+      textOutput.textContent = "";
+      let index = 0;
+
+      function typeChar() {
+        if (index < message.length) {
+          textOutput.textContent += message.charAt(index);
+          index++;
+          setTimeout(typeChar, 40);
+        } else {
+          launchFireworks();
+          setTimeout(() => {
+            textOutput.classList.remove("show");
+            textOutput.textContent = "";
+          }, 4000); // hilangkan teks setelah 4 detik
+        }
+      }
+
+      typeChar();
+    }
+
+    function launchFireworks() {
+      const colors = ["#ff4757", "#1e90ff", "#2ed573", "#ffa502", "#e84393"];
+      for (let i = 0; i < 20; i++) {
+        const firework = document.createElement("div");
+        firework.classList.add("firework");
+
+        const x = (Math.random() - 0.5) * 300 + "px";
+        const y = (Math.random() - 0.5) * 300 + "px";
+
+        firework.style.setProperty("--x", x);
+        firework.style.setProperty("--y", y);
+        firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+        firework.style.left = "50%";
+        firework.style.top = "60%";
+        firework.style.zIndex = "5";
+
+        document.body.appendChild(firework);
+
+        setTimeout(() => {
+          firework.remove();
+        }, 1000);
+      }
+    }
+  </script>
+
+</body>
+</html>
